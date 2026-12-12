@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Align Wrangler 4.173.1, Miniflare 5.20261208.1 and Workers Vitest plugin 1.11.3 for refused WebSocket upgrade cleanup. Pin external Undici 8.14.1 and workerd 1.20261210.1, preserving the existing 7.x fix and native optional platforms. Verify HTTP authority, virtual-file spelling and explicit WebCrypto compatibility boundaries. Generated tooling requires Node 22.19+; public package engines and runtime APIs remain unchanged. Prebundled upstream dependencies are reviewed separately.
+
 - Require Hono ^4.13.23 for constrained-parameter middleware exclusions, inherited method lookup and path-only URL parsing. Add bounded Nanoka middleware regressions while retaining public APIs and Zod 4.
 
 - Require Hono ^4.13.22 for the malformed mount-path guard in published output. Align native workerd and generated overrides to 1.20261125.1 for JIT Promise context tagging, DOMException RPC stack privacy and SIMD Base64 output bounds. Preserve public APIs, compatibility dates and autogates.

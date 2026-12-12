@@ -22,7 +22,8 @@
     "test:undici-integrity": "node --test scripts/undici-integrity-security.test.mjs",
     "test:wrangler-headers": "node --test scripts/wrangler-header-security.test.mjs",
     "test:wrangler-redirects": "node --test scripts/wrangler-redirect-security.test.mjs",
-    "test:wrangler-assets": "node --test scripts/wrangler-assets-security.test.mjs"
+    "test:wrangler-assets": "node --test scripts/wrangler-assets-security.test.mjs",
+    "test:workerd-boundaries": "node --test scripts/workerd-native-boundaries-security.test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.5",
@@ -41,8 +42,9 @@
       "fflate@>=0.7.0 <0.7.5": "0.7.5",
       "miniflare>sharp": "0.35.5",
       "zod@>=4.0.0 <4.6.6": "4.6.7",
-      "workerd@>=1.0.0 <1.20261207.1": "1.20261207.1",
-      "wrangler@>=4.0.0 <4.172.1": "4.172.1"
+      "workerd@>=1.0.0 <1.20261210.1": "1.20261210.1",
+      "wrangler@>=4.0.0 <4.173.1": "4.173.1",
+      "undici@>=8.0.0 <8.14.1": "8.14.1"
     }
   }
 }
