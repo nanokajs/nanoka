@@ -77,6 +77,35 @@ describe('Hono security boundaries through Nanoka', () => {
     }
   })
 
+  it.each([
+    ['json', 'application/json, application/json', '{"name":"short"}'],
+    ['form', 'application/x-www-form-urlencoded, application/x-www-form-urlencoded', 'name=short'],
+  ] as const)(
+    'rejects multiple media types before the %s handler',
+    async (target, contentType, body) => {
+      const app = createApp()
+      const Item = app.model('multiple_media_fixture', { name: t.string().max(8) })
+      let handled = false
+      app.patch('/items', Item.validator(target, 'update'), (c) => {
+        handled = true
+        return c.text('handled')
+      })
+      const response = await app.request('/items', {
+        method: 'PATCH',
+        headers: { 'Content-Type': contentType },
+        body,
+      })
+      expect(response.status).toBe(400)
+      expect(handled).toBe(false)
+    },
+  )
+
+  it('preserves the full path forwarded through a wildcard mount', async () => {
+    const app = createApp()
+    app.mount('/service/*', (request) => new Response(new URL(request.url).pathname))
+    expect(await (await app.request('/service/one/two')).text()).toBe('/one/two')
+  })
+
   it.each([8, 9])('enforces a body limit on %i tiny chunks', async (size) => {
     const app = createApp()
     app.use('/upload', bodyLimit({ maxSize: 8 }))
