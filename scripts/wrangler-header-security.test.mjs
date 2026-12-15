@@ -101,3 +101,32 @@ test('Wrangler sends synthetic credentials only to the local mock and redacts di
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('local dispatch preserves caller request metadata without fetch defaults', {
+  timeout: 30_000,
+}, async () => {
+  const wranglerRequire = createRequire(coreRequire.resolve('wrangler/package.json'))
+  const { Miniflare, convertV4MiniflareOptions } = wranglerRequire('miniflare')
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modules: true,
+      cf: false,
+      host: '127.0.0.1',
+      compatibilityDate: '2025-04-01',
+      script: `export default { fetch(request) {
+      return Response.json(['sec-fetch-mode', 'user-agent'].map((key) => request.headers.get(key)));
+    } };`,
+    }),
+  )
+  try {
+    await mf.ready
+    const explicit = await mf.dispatchFetch('http://localhost/', {
+      headers: { 'sec-fetch-mode': 'navigate', 'user-agent': 'nanoka-synthetic-agent' },
+    })
+    assert.deepEqual(await explicit.json(), ['navigate', 'nanoka-synthetic-agent'])
+    const absent = await mf.dispatchFetch('http://localhost/')
+    assert.deepEqual(await absent.json(), [null, null])
+  } finally {
+    await mf.dispose()
+  }
+})

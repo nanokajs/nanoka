@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Pin external semver 7.x to 7.8.6 for range-parser denial-of-service hardening (GHSA-rfgr-cjwv-66j6), including generated project overrides. Tracked Sharp ranges come from its package metadata; no public HTTP range-parser entrypoint was found. Bundled upstream copies are assessed separately.
+
+- Align workerd 1.20261214.1 for RPC stream cancellation, timer fairness and Rust buffer ownership checks. Update Miniflare 5.20261210.0 so local dispatch preserves caller-supplied request metadata. Keep narrow generated overrides, public APIs and compatibility flags.
+
 - Require Hono ^4.13.27 for wildcard/trailing-slash middleware routing, mounted path forwarding and rejection of multiple Content-Type media values. Align workerd 1.20261211.1, now published to npm, for RPC session teardown, TypeScript stream reentrancy and profiler lifetime fixes. Keep public APIs, Zod 4 and compatibility flags unchanged.
 
 - Align Wrangler 4.173.1, Miniflare 5.20261208.1 and Workers Vitest plugin 1.11.3 for refused WebSocket upgrade cleanup. Pin external Undici 8.14.1 and workerd 1.20261210.1, preserving the existing 7.x fix and native optional platforms. Verify HTTP authority, virtual-file spelling and explicit WebCrypto compatibility boundaries. Generated tooling requires Node 22.19+; public package engines and runtime APIs remain unchanged. Prebundled upstream dependencies are reviewed separately.
