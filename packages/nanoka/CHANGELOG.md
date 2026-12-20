@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Pin external ws 8.x to 8.23.4 in the workspace and generated project for permessage-deflate payload-limit cleanup and buffered-chunk processing fixes (GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). Verify ordinary compressed WebSocket messages; do not run upstream DoS proofs of concept. Bundled upstream copies remain separate.
+
+- Align all native workerd platforms and generated overrides to 1.20261217.1 for GC epilogue guards, NUL-terminated Cap'n Proto names, complete stream/cursor tracing and exception-description ownership. Preserve public APIs, Zod 4, compatibility dates and autogates.
+
 - Pin external semver 7.x to 7.8.6 for range-parser denial-of-service hardening (GHSA-rfgr-cjwv-66j6), including generated project overrides. Tracked Sharp ranges come from its package metadata; no public HTTP range-parser entrypoint was found. Bundled upstream copies are assessed separately.
 
 - Align workerd 1.20261214.1 for RPC stream cancellation, timer fairness and Rust buffer ownership checks. Update Miniflare 5.20261210.0 so local dispatch preserves caller-supplied request metadata. Keep narrow generated overrides, public APIs and compatibility flags.

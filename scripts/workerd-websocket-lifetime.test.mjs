@@ -10,6 +10,50 @@ const miniflareRequire = createRequire(wranglerRequire.resolve('miniflare/packag
 const { Miniflare, Runtime, convertV4MiniflareOptions } = wranglerRequire('miniflare')
 const WebSocket = miniflareRequire('ws')
 
+test('ordinary compressed WebSocket messages round-trip before a clean close', {
+  timeout: 20_000,
+}, async () => {
+  const server = new WebSocket.WebSocketServer({
+    host: '127.0.0.1',
+    port: 0,
+    maxPayload: 2048,
+    perMessageDeflate: { threshold: 0 },
+  })
+  server.on('connection', (peer) => {
+    peer.on('message', (data) => peer.send(data, { binary: false, compress: true }))
+  })
+  let client
+  try {
+    await once(server, 'listening', { signal: AbortSignal.timeout(5_000) })
+    const address = server.address()
+    assert.ok(address && typeof address !== 'string')
+    client = new WebSocket(`ws://127.0.0.1:${address.port}`, {
+      maxPayload: 2048,
+      perMessageDeflate: { threshold: 0 },
+    })
+    await once(client, 'open', { signal: AbortSignal.timeout(5_000) })
+    assert.equal(client.extensions, 'permessage-deflate')
+    // Small valid messages exercise the public compression path without a
+    // payload-limit attack, excessive buffering, or timing assertions.
+    for (const text of ['hello', 'こんにちは', 'ordinary message '.repeat(8)]) {
+      const message = once(client, 'message', { signal: AbortSignal.timeout(5_000) })
+      client.send(text, { compress: true })
+      const [data] = await message
+      assert.equal(data.toString(), text)
+    }
+    const closed = once(client, 'close', { signal: AbortSignal.timeout(5_000) })
+    client.close(1000, 'done')
+    const [code] = await closed
+    assert.equal(code, 1000)
+  } finally {
+    client?.terminate()
+    for (const peer of server.clients) peer.terminate()
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()))
+    })
+  }
+})
+
 // Exercise a real local HTTP upgrade and both client shutdown paths. The native
 // CPU-limit/microtask ownership race has upstream C++ coverage; this bounded
 // compatibility test does not reproduce that race or run an unbounded worker.
