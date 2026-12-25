@@ -10,10 +10,20 @@
     "format": "biome format --write .",
     "test:pack": "node --test scripts/package-bin.test.mjs",
     "security:report": "node scripts/collect-security-report.mjs",
+    "test:node-permission": "node --test scripts/node-permission-security.test.mjs",
     "test:security-report": "node --test scripts/collect-security-report.test.mjs",
+    "test:workerd-cross-request": "node --test scripts/workerd-cross-request-security.test.mjs",
     "test:workerd-rpc": "node --test scripts/workerd-rpc-security.test.mjs",
     "test:workerd-streams": "node --test scripts/workerd-stream-security.test.mjs",
-    "test:wrangler-assets": "node --test scripts/wrangler-assets-security.test.mjs"
+    "test:workerd-websocket": "node --test scripts/workerd-websocket-lifetime.test.mjs",
+    "test:miniflare-r2-xml": "node --test scripts/miniflare-r2-xml.test.mjs",
+    "test:workerd-blocklist": "node --test scripts/workerd-blocklist-security.test.mjs",
+    "test:workerd-d1": "node --test scripts/workerd-d1-security.test.mjs",
+    "test:undici-integrity": "node --test scripts/undici-integrity-security.test.mjs",
+    "test:wrangler-headers": "node --test scripts/wrangler-header-security.test.mjs",
+    "test:wrangler-redirects": "node --test scripts/wrangler-redirect-security.test.mjs",
+    "test:wrangler-assets": "node --test scripts/wrangler-assets-security.test.mjs",
+    "test:workerd-boundaries": "node --test scripts/workerd-native-boundaries-security.test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.5",
@@ -25,15 +35,18 @@
       "esbuild": ">=0.28.1 <0.29.0",
       "undici@>=7.0.0 <7.30.5": "7.30.5",
       "form-data@>=4.0.0 <4.0.7": "4.0.7",
-      "ws@>=8.0.0 <8.23.2": "8.23.2",
+      "ws@>=8.0.0 <8.23.4": "8.23.4",
       "vitest@>=4.1.0 <4.1.12": "4.1.12",
       "postcss@>=8.0.0 <8.5.23": "8.5.28",
       "nanoid@>=3.0.0 <3.3.18": "3.3.19",
       "fflate@>=0.7.0 <0.7.5": "0.7.5",
       "miniflare>sharp": "0.35.5",
       "zod@>=4.0.0 <4.6.6": "4.6.7",
-      "workerd@>=1.0.0 <1.20261102.1": "1.20261102.1",
-      "wrangler@>=4.0.0 <4.156.2": "4.156.2"
+      "wrangler@>=4.0.0 <4.173.1": "4.173.1",
+      "undici@>=8.0.0 <8.14.1": "8.14.1",
+      "workerd@>=1.0.0 <1.20261223.1": "1.20261223.1",
+      "miniflare@>=5.20261208.1 <5.20261210.0": "5.20261210.0",
+      "semver@>=7.0.0 <7.8.6": "7.8.6"
     }
   }
 }
