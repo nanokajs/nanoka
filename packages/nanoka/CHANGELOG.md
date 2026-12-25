@@ -9,9 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Require Hono ^4.13.28 for bounded Content-Type media-type checks, HEAD response stream cancellation, and escaping Promise string roots in JSX streaming. Align public peers, development dependencies, onboarding and generated project floors; preserve Zod 4 and public APIs.
+
 - Pin external ws 8.x to 8.23.4 in the workspace and generated project for permessage-deflate payload-limit cleanup and buffered-chunk processing fixes (GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). Verify ordinary compressed WebSocket messages; do not run upstream DoS proofs of concept. Bundled upstream copies remain separate.
 
-- Align all native workerd platforms and generated overrides to 1.20261217.1 for GC epilogue guards, NUL-terminated Cap'n Proto names, complete stream/cursor tracing and exception-description ownership. Preserve public APIs, Zod 4, compatibility dates and autogates.
+- Align all native workerd platforms and generated overrides to 1.20261223.1 for stream/RPC reentry and serialization lifetimes, internal-module restrictions, Buffer and MIME bounds, stable GC weak-handle slots, and the upstream SQLite update. Verify ordinary Workers, SQL and transport integration while preserving public APIs, Zod 4, compatibility dates and autogates. Bundled JavaScript dependencies and managed runtimes remain separate.
 
 - Pin external semver 7.x to 7.8.6 for range-parser denial-of-service hardening (GHSA-rfgr-cjwv-66j6), including generated project overrides. Tracked Sharp ranges come from its package metadata; no public HTTP range-parser entrypoint was found. Bundled upstream copies are assessed separately.
 

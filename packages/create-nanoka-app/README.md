@@ -29,11 +29,13 @@ pnpm exec drizzle-kit generate
 pnpm dev
 ```
 
-Generated projects require Hono `^4.13.27`, including the November 11 JSON/form media-type, body-limit,
+Generated projects require Hono `^4.13.28`, including the November 11 JSON/form media-type, body-limit,
 opt-in static-path, and custom mount-path fixes. Existing applications must update their own Hono
 dependency and lockfile; the scaffolder does not rewrite them.
 Hono 4.13.22 keeps the malformed mounted-path guard in published output ([upstream fix](https://github.com/honojs/hono/pull/5675)); update existing consumers as well as newly generated apps.
-Hono 4.13.27 also fixes [constrained middleware exclusions](https://github.com/honojs/hono/security/advisories/GHSA-586x-c76g-h528), [inherited HTTP method lookup](https://github.com/honojs/hono/security/advisories/GHSA-656w-x92q-369m), and [path-only request URLs on Bun](https://github.com/honojs/hono/security/advisories/GHSA-mhwf-w6q6-q58w).
+Hono 4.13.28 also fixes [constrained middleware exclusions](https://github.com/honojs/hono/security/advisories/GHSA-586x-c76g-h528), [inherited HTTP method lookup](https://github.com/honojs/hono/security/advisories/GHSA-656w-x92q-369m), and [path-only request URLs on Bun](https://github.com/honojs/hono/security/advisories/GHSA-mhwf-w6q6-q58w).
+
+Hono 4.13.28 additionally fixes [Content-Type validation cost](https://github.com/honojs/hono/security/advisories/GHSA-fp85-3h2p-83r3), [HEAD stream cancellation](https://github.com/honojs/hono/security/advisories/GHSA-mw99-gmf7-9h45), and [Promise-root HTML escaping](https://github.com/honojs/hono/security/advisories/GHSA-c3fr-c59r-vjqg).
 
 ## Local Workers runtime security
 
