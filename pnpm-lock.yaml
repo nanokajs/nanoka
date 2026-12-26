@@ -18,6 +18,7 @@ overrides:
   zod@>=4.0.0 <4.6.6: 4.6.7
   workerd@>=1.0.0 <1.20261102.1: 1.20261102.1
   wrangler@>=4.0.0 <4.156.2: 4.156.2
+  tsx@<4.23.16: 4.23.16
 
 importers:
 
@@ -1846,7 +1847,7 @@ packages:
     peerDependencies:
       jiti: '>=1.21.0'
       postcss: 8.5.28
-      tsx: ^4.8.1
+      tsx: 4.23.16
       yaml: ^2.4.2
     peerDependenciesMeta:
       jiti:
@@ -2014,11 +2015,6 @@ packages:
       typescript:
         optional: true
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
-    engines: {node: '>=18.0.0'}
-    hasBin: true
-
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
@@ -2064,7 +2060,7 @@ packages:
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
       terser: ^5.16.0
-      tsx: ^4.8.1
+      tsx: 4.23.16
       yaml: ^2.4.2
     peerDependenciesMeta:
       '@types/node':
@@ -3071,7 +3067,7 @@ snapshots:
       '@drizzle-team/brocli': 0.10.2
       '@esbuild-kit/esm-loader': 2.6.5
       esbuild: 0.28.2
-      tsx: 4.23.15
+      tsx: 4.23.16
 
   drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0):
     optionalDependencies:
@@ -3616,12 +3612,6 @@ snapshots:
       - jiti
       - tsx
       - yaml
-
-  tsx@4.23.15:
-    dependencies:
-      esbuild: 0.28.2
-    optionalDependencies:
-      fsevents: 2.3.3
 
   tsx@4.23.16:
     dependencies:

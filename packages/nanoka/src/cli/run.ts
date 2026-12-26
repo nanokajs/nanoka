@@ -29,9 +29,14 @@ function resolveRunner(pm: string): { cmd: string; prefix: string[] } {
   }
 }
 
-function runProcess(cmd: string, args: string[], cwd: string): Promise<void> {
+function runProcess(
+  cmd: string,
+  args: string[],
+  cwd: string,
+  env?: NodeJS.ProcessEnv,
+): Promise<void> {
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { stdio: 'inherit', shell: false, cwd })
+    const child = spawn(cmd, args, { stdio: 'inherit', shell: false, cwd, env })
     child.on('close', (code) => {
       if (code === 0) {
         resolve()
@@ -55,7 +60,9 @@ export async function runDrizzleKitGenerate(opts: {
   if (opts.configPath) {
     args.push('--config', opts.configPath)
   }
-  await runProcess(cmd, args, opts.cwd)
+  // Drizzle Kit also embeds an older tsx; dependency overrides cannot replace it.
+  // Disable its disk cache before the child loads any TypeScript configuration.
+  await runProcess(cmd, args, opts.cwd, { ...process.env, TSX_DISABLE_CACHE: '1' })
 }
 
 export async function runWranglerApply(opts: {

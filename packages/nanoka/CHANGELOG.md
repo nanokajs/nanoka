@@ -5,6 +5,18 @@ All notable changes to `@nanokajs/core` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.11] — 2026-12-26
+
+### Security
+
+- Require tsx 4.23.16 for affected workspace and generated/onboarding dependencies, including Drizzle Kit's transitive copy, for CVE-2026-160213 / GHSA-82jh-m6hf-gf79. The POSIX transform cache now checks ownership and private permissions. Local users sharing a temporary directory are the relevant boundary; this is not a remote Workers request vulnerability.
+
+- Disable the bundled tsx disk cache in the Drizzle Kit subprocess launched by `nanoka generate`. Direct Drizzle Kit invocations still require upstream remediation or `TSX_DISABLE_CACHE=1`; the override cannot patch bundled code.
+
+### Changed
+
+- Refresh the existing grouped development dependencies and @hono/zod-validator to 0.9.2. Keep Nanoka 3's Zod 4.6.6+ policy.
+
 ## [3.0.10] — 2026-11-02
 
 ### Security
