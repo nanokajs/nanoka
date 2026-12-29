@@ -121,7 +121,7 @@ export async function scaffold(opts: Options): Promise<void> {
   console.log(`  cd ${opts.targetDir}`)
   console.log('  pnpm install')
   console.log('  pnpm exec nanoka generate')
-  console.log('  pnpm exec drizzle-kit generate')
+  console.log('  pnpm db:generate')
   console.log('  pnpm dev')
 }
 

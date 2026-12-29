@@ -1,6 +1,8 @@
-import { access, mkdtemp, readFile } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { promisify } from 'node:util'
 import { expect, test } from 'vitest'
 import { copyTemplate, parseArgs, scaffold } from '../src/index'
 
@@ -168,4 +170,53 @@ test('copyTemplate substitutes all placeholders', async () => {
 
   const content = await readFile(join(destDir, 'hello.txt'), 'utf-8')
   expect(content).toBe('Hello world, version 1.0.0!')
+})
+
+test('generated migration command disables compiler disk caching and forwards arguments', async () => {
+  const tmp = await makeTmpDir()
+  const targetDir = join(tmp, 'cache-safe-app')
+  try {
+    await scaffold({ targetDir, template: 'default', force: false })
+    const dependencyDir = join(targetDir, 'node_modules', 'drizzle-kit')
+    await mkdir(dependencyDir, { recursive: true })
+    await writeFile(join(dependencyDir, 'package.json'), JSON.stringify({ main: 'index.cjs' }))
+    await writeFile(join(dependencyDir, 'index.cjs'), '')
+    await writeFile(
+      join(dependencyDir, 'bin.cjs'),
+      `console.log(JSON.stringify({ cache: process.env.TSX_DISABLE_CACHE, args: process.argv.slice(2) }))`,
+    )
+    const pkg = JSON.parse(await readFile(join(targetDir, 'package.json'), 'utf8'))
+    const script = pkg.scripts['db:generate'].replace(/^node /, '')
+    const { stdout } = await promisify(execFile)(
+      process.execPath,
+      [join(targetDir, script), '--config', 'config with spaces.ts'],
+      { cwd: targetDir, env: { ...process.env, TSX_DISABLE_CACHE: '' } },
+    )
+    expect(JSON.parse(stdout)).toEqual({
+      cache: '1',
+      args: ['generate', '--config', 'config with spaces.ts'],
+    })
+  } finally {
+    await rm(tmp, { recursive: true, force: true })
+  }
+})
+
+test('generated migration command preserves a Drizzle Kit failure', async () => {
+  const tmp = await makeTmpDir()
+  const targetDir = join(tmp, 'failed-migration-app')
+  try {
+    await scaffold({ targetDir, template: 'default', force: false })
+    const dependencyDir = join(targetDir, 'node_modules', 'drizzle-kit')
+    await mkdir(dependencyDir, { recursive: true })
+    await writeFile(join(dependencyDir, 'package.json'), JSON.stringify({ main: 'index.cjs' }))
+    await writeFile(join(dependencyDir, 'index.cjs'), '')
+    await writeFile(join(dependencyDir, 'bin.cjs'), 'process.exit(12)')
+    const pkg = JSON.parse(await readFile(join(targetDir, 'package.json'), 'utf8'))
+    const script = pkg.scripts['db:generate'].replace(/^node /, '')
+    await expect(
+      promisify(execFile)(process.execPath, [join(targetDir, script)], { cwd: targetDir }),
+    ).rejects.toMatchObject({ code: 12 })
+  } finally {
+    await rm(tmp, { recursive: true, force: true })
+  }
 })

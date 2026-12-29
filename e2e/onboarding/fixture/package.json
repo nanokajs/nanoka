@@ -5,7 +5,7 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "node scripts/generate-migrations.mjs"
   },
   "dependencies": {
     "hono": "^4.13.16",

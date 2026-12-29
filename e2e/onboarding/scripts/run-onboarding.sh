@@ -17,7 +17,7 @@ cd "$WORK_DIR"
 pnpm add "@nanokajs/core@file:$TARBALL"
 
 pnpm exec nanoka generate
-pnpm exec drizzle-kit generate
+pnpm db:generate
 pnpm exec tsc --noEmit
 
 test -d drizzle/migrations

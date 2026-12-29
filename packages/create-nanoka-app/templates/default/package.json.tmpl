@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "wrangler dev",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "node scripts/generate-migrations.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -17,3 +17,13 @@ To apply migrations to your local D1 database in one step:
 ```bash
 pnpm exec nanoka generate --apply --db <DATABASE_NAME>
 ```
+
+To generate SQL from an existing Drizzle schema without regenerating the schema:
+
+```bash
+pnpm db:generate
+```
+
+Both commands disable tsx disk caching for Drizzle Kit's bundled compiler.
+For manual `drizzle-kit` invocations, set `TSX_DISABLE_CACHE=1` in that process's
+environment; upgrading the external tsx package does not replace the bundled copy.

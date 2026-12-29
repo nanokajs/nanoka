@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Require tsx 4.23.16 for affected workspace and generated/onboarding dependencies, including Drizzle Kit's transitive copy, for CVE-2026-160213 / GHSA-82jh-m6hf-gf79. The POSIX transform cache now checks ownership and private permissions. Local users sharing a temporary directory are the relevant boundary; this is not a remote Workers request vulnerability.
 
 - Disable the bundled tsx disk cache in the Drizzle Kit subprocess launched by `nanoka generate`. Direct Drizzle Kit invocations still require upstream remediation or `TSX_DISABLE_CACHE=1`; the override cannot patch bundled code.
+- Make scaffolded and onboarding `db:generate` run Drizzle Kit with its bundled tsx disk cache disabled, forward CLI arguments and failures, and use this command in scaffold guidance. Document the environment setting for manual Drizzle Kit invocations.
 
 ### Changed
 

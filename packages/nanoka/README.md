@@ -64,7 +64,7 @@ After this, the [Minimal example](#minimal-example-model--1-route) below works a
 
 Nanoka 3 requires Zod `^4.6.6`. Zod 3 and the `zod/v3` compatibility entry point are no longer supported. Upgrade existing applications with `pnpm add @nanokajs/core@^3 zod@^4.6.6`.
 
-`drizzle-kit` is required at install time (not a peer dep) because `npx drizzle-kit generate` is the supported migration step — see Quickstart step 3.
+`drizzle-kit` is required at install time (not a peer dep) for SQL migration generation. Use `nanoka generate` or disable the bundled compiler cache for direct invocations — see Quickstart step 3.
 
 ### Adding to a project that wasn't scaffolded by create-hono
 
@@ -237,9 +237,15 @@ these local binaries; this change does not deploy or reconfigure production.
    **Option C: schema generation only**
    ```bash
    npx nanoka generate --no-migrate   # skips drizzle-kit
-   npx drizzle-kit generate
+   TSX_DISABLE_CACHE=1 npx drizzle-kit generate
    npx wrangler d1 migrations apply <DATABASE> --local
    ```
+
+   Direct Drizzle Kit commands need `TSX_DISABLE_CACHE=1` in their process environment
+   (the command above uses POSIX shell syntax). `nanoka generate` and scaffolded
+   projects' `pnpm db:generate` set it automatically. This protects the older tsx
+   compiler bundled inside Drizzle Kit; an external dependency override cannot
+   replace that copy.
 
    ✓ SQL migrations generated from Drizzle schema. Ready to deploy.
 
