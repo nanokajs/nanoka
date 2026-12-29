@@ -18,7 +18,7 @@ overrides:
   zod@>=4.0.0 <4.6.6: 4.6.7
   wrangler@>=4.0.0 <4.173.1: 4.173.1
   undici@>=8.0.0 <8.14.1: 8.14.1
-  workerd@>=1.0.0 <1.20261223.1: 1.20261223.1
+  workerd@>=1.0.0 <1.20261225.1: 1.20261225.1
   miniflare@>=5.20261208.1 <5.20261210.0: 5.20261210.0
   semver@>=7.0.0 <7.8.6: 7.8.6
 
@@ -279,7 +279,7 @@ packages:
     resolution: {integrity: sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==}
     peerDependencies:
       unenv: 2.0.0-rc.24
-      workerd: 1.20261223.1
+      workerd: 1.20261225.1
     peerDependenciesMeta:
       workerd:
         optional: true
@@ -289,32 +289,32 @@ packages:
     peerDependencies:
       vitest: 4.1.12
 
-  '@cloudflare/workerd-darwin-64@1.20261223.1':
-    resolution: {integrity: sha512-sGENMovmRAW8rb8De4nuD0hL0nXqURxqYrRNXqMOxy92R6iTiKD98kc8/AfsVXkZOPBjm76gnpZuwaFdY/B96Q==}
+  '@cloudflare/workerd-darwin-64@1.20261225.1':
+    resolution: {integrity: sha512-xtcQIkVVydb2KlZSNskEjH6pVBxA6IjJFwCGdyl/bWkjCkUowbzJjUZC3zGIT3FHmhNMySYQGwKRRErw0eromw==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [darwin]
 
-  '@cloudflare/workerd-darwin-arm64@1.20261223.1':
-    resolution: {integrity: sha512-8v6VwghCGG/cOcQdX5Q32u8omgEgAGXE+B80YapyKBecT1OUaPj1uPC4coK9q2O/QSDW2MVB4OUg6XR/Fr1Iuw==}
+  '@cloudflare/workerd-darwin-arm64@1.20261225.1':
+    resolution: {integrity: sha512-+RjrD9p0ScCT7Fiy0Dj5bjLoFEeEzcyBZc6NIMiMDazV+Eoyo5bCWF0bR0RyaEz4+fNpRUfZ5Q2O76h29kp+Uw==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [darwin]
 
-  '@cloudflare/workerd-linux-64@1.20261223.1':
-    resolution: {integrity: sha512-zJVTrFy0KpVYHv3nxiOwHVgHs6a47PFPh2IFoQYDSHKVdqBmWQHYQl4ZSvDaEia0oR/Ek4Av8YTIZRRatn5HXA==}
+  '@cloudflare/workerd-linux-64@1.20261225.1':
+    resolution: {integrity: sha512-tVm76zDqZwjkL7aXT6tMaWH5xiJsfNAMuqHkvptAjMaThFPDy0teDP8XM6sayL0VKsG71XY46MpDPd21sb/Jdw==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [linux]
 
-  '@cloudflare/workerd-linux-arm64@1.20261223.1':
-    resolution: {integrity: sha512-UgRfAFAA8eVERhyA4+NrsX7OiE0nrjbE+z26bg4SHLKOxJGSZzlitX1XGSDnw7toeR8qO2tErRX3EX73j6AbGQ==}
+  '@cloudflare/workerd-linux-arm64@1.20261225.1':
+    resolution: {integrity: sha512-zI46zRUkeV+H7A8PB7aGkuqqVuIc22Dtkm+mPSqYM7G4EJ9EThyJWFedcg+USPXKLtT35O5F0JMcetIvgVKXFQ==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [linux]
 
-  '@cloudflare/workerd-windows-64@1.20261223.1':
-    resolution: {integrity: sha512-ASkMsMK9AAHG8ztZGI60uv57jS/fYxj+0DT9Rvns+qpsjt7ls2YKgrJAKkiwxFk41e5hWMPG/bh2XeSmlmoItw==}
+  '@cloudflare/workerd-windows-64@1.20261225.1':
+    resolution: {integrity: sha512-6dsbAJtrX8tSi1pXf7+3IXOLIrAvfx0Qs+2PD+alogHldUkv7PwoVFgn5wD2C/Ggpm6TQgtJQg8FZDVBD/Pcrg==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
@@ -1935,8 +1935,8 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
-  workerd@1.20261223.1:
-    resolution: {integrity: sha512-L7kUw+Y20Efhgj1vHZS5lF4/pCOjyG2d8HkxqWiq+OWtYMn3jLvnnvt34NC/xuhFgg8Jr45wLKLQO6vIAs68mg==}
+  workerd@1.20261225.1:
+    resolution: {integrity: sha512-medn5j9xjfWiMS9VPtGVisPLKel59qRD0s5PZ6LtCUbK3rw0Wp2V2bvZQ9UhDbO+jQu86jp8RiCwBSb/zOWupg==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -2016,11 +2016,11 @@ snapshots:
 
   '@cloudflare/kv-asset-handler@0.5.1': {}
 
-  '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261223.1)':
+  '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261225.1)':
     dependencies:
       unenv: 2.0.0-rc.24
     optionalDependencies:
-      workerd: 1.20261223.1
+      workerd: 1.20261225.1
 
   '@cloudflare/vitest-plugin@1.11.3(@types/node@26.6.6)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))':
     dependencies:
@@ -2035,19 +2035,19 @@ snapshots:
       - kerberos
       - utf-8-validate
 
-  '@cloudflare/workerd-darwin-64@1.20261223.1':
+  '@cloudflare/workerd-darwin-64@1.20261225.1':
     optional: true
 
-  '@cloudflare/workerd-darwin-arm64@1.20261223.1':
+  '@cloudflare/workerd-darwin-arm64@1.20261225.1':
     optional: true
 
-  '@cloudflare/workerd-linux-64@1.20261223.1':
+  '@cloudflare/workerd-linux-64@1.20261225.1':
     optional: true
 
-  '@cloudflare/workerd-linux-arm64@1.20261223.1':
+  '@cloudflare/workerd-linux-arm64@1.20261225.1':
     optional: true
 
-  '@cloudflare/workerd-windows-64@1.20261223.1':
+  '@cloudflare/workerd-windows-64@1.20261225.1':
     optional: true
 
   '@cloudflare/workers-types@5.20261127.1': {}
@@ -2978,7 +2978,7 @@ snapshots:
       '@types/ws': 8.5.10
       sharp: 0.35.5(@types/node@26.6.6)
       undici: 8.14.1
-      workerd: 1.20261223.1
+      workerd: 1.20261225.1
       ws: 8.23.4
       youch: 4.1.0-beta.10
       zod: 4.6.6
@@ -3350,18 +3350,18 @@ snapshots:
       siginfo: 2.0.0
       stackback: 0.0.2
 
-  workerd@1.20261223.1:
+  workerd@1.20261225.1:
     optionalDependencies:
-      '@cloudflare/workerd-darwin-64': 1.20261223.1
-      '@cloudflare/workerd-darwin-arm64': 1.20261223.1
-      '@cloudflare/workerd-linux-64': 1.20261223.1
-      '@cloudflare/workerd-linux-arm64': 1.20261223.1
-      '@cloudflare/workerd-windows-64': 1.20261223.1
+      '@cloudflare/workerd-darwin-64': 1.20261225.1
+      '@cloudflare/workerd-darwin-arm64': 1.20261225.1
+      '@cloudflare/workerd-linux-64': 1.20261225.1
+      '@cloudflare/workerd-linux-arm64': 1.20261225.1
+      '@cloudflare/workerd-windows-64': 1.20261225.1
 
   wrangler@4.173.1(@types/node@26.6.6)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
-      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261223.1)
+      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261225.1)
       '@cloudflare/workers-types': 5.20261208.1
       '@cloudflare/workers-utils': 0.64.0(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))
       '@cspotcode/source-map-support': 0.8.1
@@ -3373,7 +3373,7 @@ snapshots:
       path-to-regexp: 6.3.0
       undici: 8.14.1
       unenv: 2.0.0-rc.24
-      workerd: 1.20261223.1
+      workerd: 1.20261225.1
     optionalDependencies:
       fsevents: 2.3.3
     transitivePeerDependencies:

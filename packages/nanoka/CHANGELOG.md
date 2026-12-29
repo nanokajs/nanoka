@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Update the workspace and generated-project workerd floor to 1.20261225.1. This adds upstream fixes for native stream ownership and in-flight reads, synchronous storage cancellation on execution limits, stopped lazy compilation, and incomplete KV streaming writes. These are local tooling protections; managed Workers patch status is not inferred from this version.
+
 - Require Hono ^4.13.28 for bounded Content-Type media-type checks, HEAD response stream cancellation, and escaping Promise string roots in JSX streaming. Align public peers, development dependencies, onboarding and generated project floors; preserve Zod 4 and public APIs.
 
 - Pin external ws 8.x to 8.23.4 in the workspace and generated project for permessage-deflate payload-limit cleanup and buffered-chunk processing fixes (GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). Verify ordinary compressed WebSocket messages; do not run upstream DoS proofs of concept. Bundled upstream copies remain separate.
