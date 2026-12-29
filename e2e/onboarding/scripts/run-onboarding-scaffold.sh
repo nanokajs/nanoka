@@ -31,7 +31,7 @@ pnpm install --no-frozen-lockfile
 echo "=== Running checks ==="
 # nanoka generate: may fail if @nanokajs/core version doesn't have CLI yet; drizzle-kit generate is the hard check
 pnpm exec nanoka generate || true
-pnpm exec drizzle-kit generate
+pnpm db:generate
 pnpm exec tsc --noEmit
 
 echo "=== Asserting migration files ==="

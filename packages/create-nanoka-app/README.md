@@ -22,7 +22,7 @@ After scaffolding:
 cd my-app
 pnpm install
 pnpm exec nanoka generate
-pnpm exec drizzle-kit generate
+pnpm db:generate
 pnpm dev
 ```
 
